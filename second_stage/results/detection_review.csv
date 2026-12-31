@@ -1,0 +1,12 @@
+measure,value
+detections reviewed,50.0
+step marked,39.0
+"marked, clear",31.0
+"marked, unsure",8.0
+no step seen,11.0
+"marked, % (Wilson CI low)",64.76
+"marked, % (Wilson CI high)",87.25
+"largest absolute difference, min",2.19
+"median absolute difference, min",0.45
+open operations shown,10.0
+"open operations, no step seen",9.0

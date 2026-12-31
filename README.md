@@ -49,6 +49,7 @@ No patient-level data are included. The scripts download the recordings from Vit
 python second_stage/analysis/real_cuff_checks.py main
 python second_stage/analysis/real_cuff_checks.py seeds
 python second_stage/analysis/sex_subgroup.py
+python second_stage/analysis/detection_review.py   # needs the blinded review: see human_review/
 python second_stage/analysis/tables.py
 python second_stage/analysis/cuff_vs_arterial_anchor.py
 python second_stage/analysis/arterial_anchor_network_vs_noppg.py

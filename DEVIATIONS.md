@@ -11,4 +11,5 @@
    145 cases had no 30-s bin with >= 10 valid PPG and ABP beats (mostly no usable arterial line in the window).
    Both follow from the plan's rules but are listed here for the flow diagram.
 4. **Plan section 2, second visual check of detections.** The check of 50 detections was done by an AI model (Claude, Anthropic)
-   that was not blinded to the detected time. The planned blinded human review was not performed.
+   that was not blinded to the detected time. The author repeated it blind on 31 December 2026, after the results
+   were known: a step was marked in 39 of 50 detections, all within 2.2 min of the detected time.

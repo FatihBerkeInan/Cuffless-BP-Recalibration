@@ -7,3 +7,5 @@ __pycache__/
 second_stage/figures/
 *.parquet
 cuff_arterial_pairs.csv
+human_review/*.csv
+human_review/review.html
