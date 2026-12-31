@@ -10,3 +10,5 @@
 3. **Exclusions not anticipated in the plan:** 19 cohort cases had the analysis window outside the recording;
    145 cases had no 30-s bin with >= 10 valid PPG and ABP beats (mostly no usable arterial line in the window).
    Both follow from the plan's rules but are listed here for the flow diagram.
+4. **Plan section 2, second visual check of detections.** The check of 50 detections was done by an AI model (Claude, Anthropic)
+   that was not blinded to the detected time. The planned blinded human review was not performed.

@@ -1,6 +1,9 @@
-data/
-results/
-figures/
+/data/
+/results/
+/figures/
 __pycache__/
 *.pyc
 *.pt
+second_stage/figures/
+*.parquet
+cuff_arterial_pairs.csv

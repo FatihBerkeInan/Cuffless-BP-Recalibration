@@ -1,0 +1,8 @@
+group,status,cases
+open,included,969
+lap,included,611
+robotic,included,50
+open,early anchor unavailable,20
+lap,early anchor unavailable,6
+lap,insufficient common scoring bins,2
+robotic,early anchor unavailable,2

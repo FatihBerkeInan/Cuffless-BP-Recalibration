@@ -1,0 +1,16 @@
+fold,period,gain,actual_cuff_gain,actual_cuff_training_cases,fixed,ppg,ppg_vent
+0,600,1.25,1.25,138,fixed_0,ppg_5,ppg_vent_5
+0,300,1.25,1.25,138,fixed_180,ppg_5,ppg_vent_5
+0,900,1.25,1.25,138,fixed_120,ppg_8,ppg_vent_8
+1,600,1.25,1.25,145,fixed_60,ppg_10,ppg_vent_5
+1,300,1.25,1.25,145,fixed_180,ppg_5,ppg_vent_8
+1,900,1.25,1.25,145,fixed_120,ppg_8,ppg_vent_8
+2,600,1.0,1.25,145,fixed_0,ppg_10,ppg_vent_5
+2,300,1.0,1.25,145,fixed_180,ppg_5,ppg_vent_5
+2,900,1.0,1.25,145,fixed_120,ppg_8,ppg_vent_8
+3,600,1.25,1.25,148,fixed_60,ppg_5,ppg_vent_5
+3,300,1.25,1.25,148,fixed_180,ppg_5,ppg_vent_5
+3,900,1.25,1.25,148,fixed_120,ppg_8,ppg_vent_8
+4,600,1.0,1.5,132,fixed_0,ppg_8,ppg_vent_5
+4,300,1.0,1.5,132,fixed_120,ppg_5,ppg_vent_8
+4,900,1.0,1.5,132,fixed_120,ppg_8,ppg_vent_8
