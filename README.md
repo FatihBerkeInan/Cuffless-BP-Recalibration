@@ -2,7 +2,7 @@
 
 Code, analysis plan, and aggregate results for:
 
-> Fatih B. Inan and Alp Omer Canturk. *Photoplethysmography for Tracking Blood Pressure Between Recorded Cuff Readings After Abdominal Insufflation: Recorded Versus Arterial-Derived Calibration.* Manuscript, 2026.
+> Fatih B. Inan. *Photoplethysmography for Tracking Blood Pressure Between Recorded Cuff Readings After Abdominal Insufflation: Recorded Versus Arterial-Derived Calibration.* Manuscript, 2026.
 
 The study is a retrospective analysis of the open [VitalDB](https://vitaldb.net/) database. It asks whether finger photoplethysmography (PPG) improves systolic blood pressure (SBP) estimates between recorded cuff readings, and how much calibration with arterial-line values changes the apparent accuracy.
 
@@ -48,6 +48,7 @@ No patient-level data are included. The scripts download the recordings from Vit
 ```bash
 python second_stage/analysis/real_cuff_checks.py main
 python second_stage/analysis/real_cuff_checks.py seeds
+python second_stage/analysis/sex_subgroup.py
 python second_stage/analysis/tables.py
 python second_stage/analysis/cuff_vs_arterial_anchor.py
 python second_stage/analysis/arterial_anchor_network_vs_noppg.py
@@ -64,7 +65,7 @@ Results of network training can differ slightly between computers and between CP
 
 ## Use of AI tools
 
-A large language model (Claude, Anthropic) was used under the authors' direction to write code and run analyses.
+A large language model (Claude, Anthropic) was used under the author's direction to write code and run analyses.
 
 ## Data and license
 

@@ -13,7 +13,7 @@
 
 This project investigates what happens when physiology changes faster than a blood pressure model's calibration. Using surgical recordings from VitalDB, we examine how finger photoplethysmography (PPG) tracks a large pressure change, then test whether PPG and ventilator signals can help time cuff recalibration.
 
-**Fatih B. Inan · Alp Omer Canturk**  
+**Fatih B. Inan**  
 Research code for *Recalibration of cuffless blood pressure monitoring during abdominal insufflation*.
 
 [Study design](methods.md) · [Results and definitions](results.md) · [Analysis code](../scripts/) · [Reproduce the analysis](reproduce.md)
@@ -96,10 +96,9 @@ The study uses retrospective, single-center monitor recordings and simulated rec
 
 The next questions are external validation, independent event adjudication, robustness to patient-specific cuff bias, and prospective testing of the trigger strategy.
 
-## Authors and source
+## Author and source
 
-**Fatih B. Inan**, Georgia Institute of Technology  
-**Alp Omer Canturk**, Sakarya University Faculty of Medicine
+**Fatih B. Inan**, Georgia Institute of Technology
 
 [Fatih's research profile](https://scholar.google.com/citations?user=NAZg13cAAAAJ) · [finan3@gatech.edu](mailto:finan3@gatech.edu)
 
