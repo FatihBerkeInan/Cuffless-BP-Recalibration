@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
-A = Path(__file__).resolve().parents[1]; R = A / 'results'; S = A.parent / 'results'; F = A / 'figures'; F.mkdir(exist_ok=True)
+A = Path(__file__).resolve().parents[1]; R = A / 'results'; S = A.parent / 'results'; F = A / 'figures'
 # navy, dark red, ochre, black, grays; every series also has its own marker or line style
 BLUE, ORG, TEAL, INK, MUT, LIGHT, GRID = '#1f3f77', '#a3282b', '#a8791c', '#000000', '#555555', '#8a8a8a', 'none'
 plt.rcParams.update({'font.family': 'Arial', 'font.size': 8.4, 'pdf.fonttype': 42, 'svg.fonttype': 'none', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': '#000000', 'axes.linewidth': .7, 'text.color': INK, 'axes.labelcolor': INK, 'xtick.color': INK, 'ytick.color': INK, 'xtick.major.size': 3, 'ytick.major.size': 3, 'xtick.major.width': .7, 'ytick.major.width': .7, 'axes.axisbelow': True, 'mathtext.default': 'regular', 'mathtext.fontset': 'custom', 'mathtext.rm': 'Arial', 'mathtext.bf': 'Arial:bold'})
@@ -15,6 +15,11 @@ def save(f, n):
 def head(a, l, t, **k): a.set_title(rf'$\bf{{{l}}}$  {t}', loc='left', fontsize=9, **k)
 MODELS = {'hold': ('Last cuff held', LIGHT, 'D'), 'cuff_age_event': ('No-PPG model', ORG, 's'), 'm2': ('PPG network', BLUE, 'o'), 'm2_gain': ('PPG network × gain', BLUE, 'o'), 'ppg': ('Recalibrated PPG model', BLUE, 'o')}
 MIN = '−'
+
+def example_1b(D):
+    """Rule for the recording in Fig. 1b: insufflated, exactly two recorded cuffs (one before the event, one 1 to 15 min after it), held-cuff error closest to the cohort mean."""
+    I = D[D.grp != 'open']; p = I[I.post]; e = (p.hold - p.art).abs().groupby(p.case).mean(); r = I.groupby('case').rec.unique(); ok = [c for c, v in r.items() if c in e.index and len(v) == 2 and min(v) < 0 and 60 < max(v) < 900]
+    return int((e[ok] - e.mean()).abs().idxmin())
 
 def fig1():
     f = plt.figure(figsize=(6.85, 5.5)); a = f.add_axes([0, .47, 1, .53]); a.set_xlim(0, 100); a.set_ylim(0, 53); a.axis('off')
@@ -33,15 +38,14 @@ def fig1():
     box(61, 4, 36, 11.5, 'Recalibration timing', '661 insufflated operations, arterial updates\nfixed vs. PPG vs. PPG + ventilator'); a.texts[-2].set_position((79, 13)); a.texts[-1].set_position((79, 8.1))
     arr(52, 42.7, 61, 42.7); arr(52, 27.7, 61, 27.7); a.plot([52, 57, 57], [12.7, 12.7, 24], color=MUT, lw=1.1); arr(57, 24, 61, 24); a.plot([55, 55], [27.7, 7.5], color=MUT, lw=1.1); arr(55, 7.5, 61, 7.5)
     arr(79, 38.5, 79, 32); a.text(80, 35.2, 'frozen weights', fontsize=8.2, color=INK, va='center')
-    b = f.add_axes([.065, .09, .40, .30]); t = np.linspace(-6, 17, 500); y = 106 + 27 / (1 + np.exp(-(t - 1.2) * 1.1)) - .75 * np.clip(t - 5, 0, None) + 1.6 * np.sin(t * 1.9) + 1.1 * np.sin(t * 4.3 + 1)
-    b.axvspan(1, 15, color='#ececec', lw=0); b.plot(t, y, color=INK, lw=1.6); c = [(-4.5, 99), (7.5, 121)]
-    b.plot([c[0][0], c[1][0]], [c[0][1]] * 2, color=MUT, lw=1.3, ls=(0, (4, 2))); b.plot([c[1][0], 17], [c[1][1]] * 2, color=MUT, lw=1.3, ls=(0, (4, 2)))
-    for x, v in c: b.plot(x, v, 'D', color=ORG, ms=7, mec=ORG, mew=.8, zorder=4); r = np.interp(x, t, y); b.annotate('', (x, r), (x, v + 1.8), arrowprops=dict(arrowstyle='-', color=ORG, lw=1.1))
-    b.axvline(0, color=TEAL, lw=1.3); b.text(-.35, 146.5, 'CO$_2$ insufflation', ha='right', va='center', fontsize=8.2, bbox=dict(fc='white', ec='none', pad=.5)) if 0 else b.text(-.35, 145.5, 'CO$_2$\ninsufflation', ha='right', va='center', fontsize=8.2); b.text(8, 146.5, 'scored window', ha='center', va='center', fontsize=8.2)
-    b.text(12.4, 132, 'arterial SBP\n(reference)', fontsize=8.2, ha='center', va='bottom'); b.text(-5.9, 92.5, 'recorded\ncuff', fontsize=8.2, va='center'); b.text(12.4, 115.5, 'last cuff held', fontsize=8.2, ha='center', va='center')
-    b.annotate('error to be explained', (4, 131), (4, 105), fontsize=8.2, ha='center', va='bottom', color=INK); b.annotate('', (4, 128.5), (4, 109.5), arrowprops=dict(arrowstyle='<->', color=INK, lw=.9)) if 0 else None
-    b.texts[-1].remove(); b.annotate('', (3.6, np.interp(3.6, t, y) - 1), (3.6, 100), arrowprops=dict(arrowstyle='<->', color=INK, lw=.9, shrinkA=0, shrinkB=0)); b.text(4.1, 111, 'error', fontsize=8.2, va='center')
-    b.set_xlim(-6, 17); b.set_ylim(88, 150); b.set_yticks([100, 120, 140]); b.set_xticks([-5, 0, 5, 10, 15], [f'{MIN}5', '0', '5', '10', '15']); b.set_xlabel('Minutes from insufflation', labelpad=2); b.set_ylabel('SBP, mmHg', labelpad=2); head(b, 'b', 'Estimation between cuff readings (illustration)', x=-.12, y=1.03)
+    b = f.add_axes([.065, .09, .40, .30]); D = pd.read_parquet(R / 'oof_predictions.parquet'); case = example_1b(D); X = pd.read_parquet(S / 'full/bins.parquet', columns=['bin', 'sbp', 'caseid'])
+    x = X[(X.caseid == case) & X.bin.between(-600, 1020)].sort_values('bin'); t, y = x.bin / 60 + .25, x.sbp; k = D[D.case == case].drop_duplicates('rec').sort_values('rec'); c = list(zip(k.rec / 60, k.cuff)); print('Fig. 1b: case', case, c)
+    b.axvspan(1, 15, color='#ececec', lw=0); b.plot(t, y, color=INK, lw=1.4); b.axvline(0, color=TEAL, lw=1.3)
+    for (u, v), e in zip(c, (c[1][0], 17)): b.plot([u, e], [v, v], color=MUT, lw=1.3, ls=(0, (4, 2))); b.plot(u, v, 'D', color=ORG, ms=7, mec=ORG, mew=.8, zorder=4)
+    e = 11.6; z = np.interp(e, t, y); b.annotate('', (e, z - 1), (e, c[0][1] + 1), arrowprops=dict(arrowstyle='<->', color=INK, lw=.9, shrinkA=0, shrinkB=0)); b.text(e + .5, (z + c[0][1]) / 2, 'error', fontsize=8.2, va='center')
+    b.set_xlim(-10, 17); b.set_ylim(75, 160); b.set_yticks([80, 100, 120, 140, 160]); b.set_xticks([-10, -5, 0, 5, 10, 15], [f'{MIN}10', f'{MIN}5', '0', '5', '10', '15']); b.set_xlabel('Minutes from detected insufflation', labelpad=2); b.set_ylabel('SBP, mmHg', labelpad=2); head(b, 'b', 'Estimation between cuff readings', x=-.12, y=1.03)
+    b.text(-.35, 152.5, 'CO$_2$\ninsufflation', ha='right', va='center', fontsize=8.2); b.text(8, 155.5, 'scored window', ha='center', va='center', fontsize=8.2)
+    b.text(-9.7, 103, 'recorded\ncuff', fontsize=8.2, va='center'); b.text(5.6, 83.5, 'last cuff held', fontsize=8.2, ha='center', va='center'); b.text(6.3, 121, 'arterial SBP\n(reference)', fontsize=8.2, ha='center', va='center')
     m = f.add_axes([.665, .09, .29, .225]); rows = [('Last cuff held', '10000', LIGHT), ('No-PPG model', '11100', ORG), ('PPG network', '10010', BLUE), ('PPG network × gain', '10010', BLUE), ('Recalibrated PPG model', '11011', BLUE)]
     cols = ['Cuff value', 'Cuff age', 'Insufflation time', 'Network change', 'Pulse shape', 'Fitted']; fit = [0, 1, 0, 1, 1]
     for i, (n, q, c) in enumerate(rows):

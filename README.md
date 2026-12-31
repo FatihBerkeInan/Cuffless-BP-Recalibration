@@ -2,7 +2,7 @@
 
 Code, analysis plan, and aggregate results for:
 
-> Fatih B. Inan. *Photoplethysmography for Tracking Blood Pressure Between Recorded Cuff Readings After Abdominal Insufflation: Recorded Versus Arterial-Derived Calibration.* Manuscript, 2026.
+> Fatih B. Inan. *Photoplethysmography for Blood Pressure Monitoring Between Recorded Cuff Readings During Laparoscopic and Robotic Surgery.* Manuscript, 2026.
 
 The study is a retrospective analysis of the open [VitalDB](https://vitaldb.net/) database. It asks whether finger photoplethysmography (PPG) improves systolic blood pressure (SBP) estimates between recorded cuff readings, and how much calibration with arterial-line values changes the apparent accuracy.
 
